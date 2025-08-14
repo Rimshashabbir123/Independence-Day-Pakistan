@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Independence Day — 14 August 🇵🇰</title>
+  <meta name="description" content="A clean, modern 14 August (Pakistan Independence Day) one‑page website with subtle CSS/JS animations." />
+  <style>
+    :root{
+      --green:#0b6b3a; /* deep flag green */
+      --green-600:#0e7c45;
+      --green-700:#0a6136;
+      --green-300:#3fbf7f;
+      --white:#ffffff;
+      --ink:#0b1b13;
+      --muted:#5b7468;
+      --bg:#f6faf7;
+      --ring: rgba(11, 107, 58, .25);
+      --shadow:0 10px 30px rgba(11,107,58,.12), 0 6px 18px rgba(0,0,0,.05);
+    }
+
+    /* ----- Base ----- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink); background:linear-gradient(180deg, #fff, var(--bg));
+    }
+    a{color:inherit}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+
+    /* ----- Nav ----- */
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.2) blur(8px); background:rgba(255,255,255,.7); border-bottom:1px solid rgba(11,107,58,.08)}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .brand{display:flex; gap:12px; align-items:center; font-weight:700}
+    .brand .logo{width:34px; height:34px}
+    .nav .share{display:flex; gap:10px}
+    .btn{padding:.7rem 1rem; border-radius:14px; border:1px solid rgba(11,107,58,.18); background:#fff; box-shadow:var(--shadow); cursor:pointer; transition:.25s ease; text-decoration:none; font-weight:600}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--green); color:#fff; border-color:rgba(255,255,255,.2)}
+
+    /* ----- Hero ----- */
+    .hero{position:relative; overflow:hidden}
+    .hero-inner{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center; padding:60px 0 40px}
+    @media (max-width:900px){.hero-inner{grid-template-columns:1fr; padding:40px 0 20px}}
+
+    .kicker{display:inline-flex; align-items:center; gap:.5rem; background:rgba(11,107,58,.08); color:var(--green-700); padding:.35rem .7rem; border-radius:12px; font-weight:700; letter-spacing:.02em}
+    .title{font-size:clamp(32px, 4vw, 56px); line-height:1.05; margin:14px 0 10px; font-weight:800; background:linear-gradient(92deg,var(--green-700), var(--green-300)); -webkit-background-clip:text; color:transparent}
+    .subtitle{color:var(--muted); max-width:55ch}
+    .cta{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap}
+
+    /* Decorative crescents and stars floating */
+    .floaters{position:absolute; inset:0; pointer-events:none;}
+    .floater{position:absolute; opacity:.18; animation:float 12s ease-in-out infinite;}
+    .floater.star{filter:drop-shadow(0 0 6px rgba(11,107,58,.15))}
+    @keyframes float{0%{transform:translateY(0)} 50%{transform:translateY(-18px)} 100%{transform:translateY(0)}}
+
+    /* ----- Waving Flag Card ----- */
+    .flag-card{position:relative; aspect-ratio:4/3; border-radius:20px; overflow:hidden; box-shadow:var(--shadow); background:#fff; border:1px solid rgba(11,107,58,.12)}
+    .flag-wrap{position:absolute; inset:0; display:grid; place-items:center; background:radial-gradient(1200px 600px at 80% -20%, rgba(11,107,58,.08), transparent)}
+    .flag-caption{position:absolute; bottom:10px; right:12px; font-size:12px; background:rgba(255,255,255,.75); padding:.3rem .5rem; border-radius:10px; border:1px solid rgba(11,107,58,.12)}
+
+    /* ----- Sections ----- */
+    section{padding:56px 0}
+    .section-title{font-size:clamp(24px, 3vw, 36px); margin:0 0 12px; font-weight:800; color:var(--green-700)}
+    .section-lead{color:var(--muted); max-width:70ch}
+
+    .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px}
+    @media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+    @media (max-width:650px){.cards{grid-template-columns:1fr}}
+    .card{background:#fff; border:1px solid rgba(11,107,58,.12); border-radius:18px; padding:18px; box-shadow:var(--shadow); transition:transform .25s}
+    .card:hover{transform:translateY(-4px)}
+    .card h3{margin:.2rem 0 .4rem; color:var(--green-700)}
+    .card p{margin:0; color:#3d584b}
+    .badge{display:inline-block; background:rgba(11,107,58,.08); color:var(--green-700); padding:.25rem .55rem; border-radius:999px; font-size:12px; margin-bottom:.35rem}
+
+    /* ----- Footer ----- */
+    footer{padding:28px 0 48px; color:#46675a}
+    footer .footer-inner{display:flex; justify-content:space-between; align-items:center; gap:16px; border-top:1px solid rgba(11,107,58,.12); padding-top:18px; font-size:14px}
+    @media (max-width:700px){footer .footer-inner{flex-direction:column; text-align:center}}
+
+    /* ----- Particle Confetti (subtle) ----- */
+    #confetti{position:fixed; inset:0; pointer-events:none; z-index:5}
+
+    /* ----- Reveal on scroll ----- */
+    .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1; transform:none}
+
+    /* Toggle Switch */
+    .toggle{display:inline-flex; align-items:center; gap:8px; user-select:none}
+    .switch{width:40px; height:22px; background:#e7f3ec; border-radius:999px; position:relative; border:1px solid rgba(11,107,58,.25); box-shadow: inset 0 2px 4px rgba(0,0,0,.05)}
+    .switch::after{content:""; position:absolute; top:1px; left:1px; width:18px; height:18px; background:#fff; border-radius:50%; transition:left .2s; box-shadow:0 2px 4px rgba(0,0,0,.12)}
+    .switch.active{background:var(--green)}
+    .switch.active::after{left:21px}
+  </style>
+</head>
+<body>
+  <!-- Subtle particle layer -->
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- NAVBAR -->
+  <nav class="nav" aria-label="Top Navigation">
+    <div class="container nav-inner">
+      <div class="brand">
+        <!-- Crescent-Star Logo -->
+        <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Pakistan Crescent and Star">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--green-600)"/>
+              <stop offset="100%" stop-color="var(--green-300)"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" rx="22" fill="url(#g)"/>
+          <g transform="translate(50 50)">
+            <path fill="#fff" d="M0-28a28 28 0 1 0 0 56 24 24 0 1 1 0-56z"/>
+            <g transform="translate(18,-2) rotate(-12)">
+              <polygon fill="#fff" points="0,-9 2.8,-2.8 9,0 2.8,2.8 0,9 -2.8,2.8 -9,0 -2.8,-2.8"/>
+            </g>
+          </g>
+        </svg>
+        <span>14 August — Independence Day</span>
+      </div>
+      <div class="share">
+        <a class="btn" id="toggleFireworks" href="#" role="switch" aria-checked="false" aria-label="Toggle Confetti">
+          <span class="toggle">
+            <span class="switch" id="switchDot"></span>
+            <span>Celebration</span>
+          </span>
+        </a>
+        <a class="btn btn-primary" target="_blank" rel="noopener" id="shareLinkedIn">Share on LinkedIn</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="kicker">🇵🇰 Pakistan Zindabad</span>
+        <h1 class="title">Happy Independence Day — 14 August</h1>
+        <p class="subtitle">Celebrating freedom, resilience, and the spirit of a nation. May our future be brighter, greener, and more prosperous for all.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#about">Learn More</a>
+          <a class="btn" href="#milestones">Historic Milestones</a>
+        </div>
+      </div>
+
+      <div class="flag-card reveal" id="flagCard">
+        <div class="flag-wrap">
+          <!-- SVG Pakistan Flag with subtle wave -->
+          <svg viewBox="0 0 900 600" style="width:100%; height:100%" role="img" aria-label="Waving Pakistan Flag">
+            <defs>
+              <filter id="wave" x="-20%" y="-20%" width="140%" height="140%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.006 0.03" numOctaves="2" seed="3" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G">
+                  <animate attributeName="scale" values="8;12;8" dur="6s" repeatCount="indefinite"/>
+                </feDisplacementMap>
+              </filter>
+            </defs>
+            <!-- Flag background -->
+            <rect width="900" height="600" fill="#0a5c35" filter="url(#wave)"/>
+            <rect width="135" height="600" fill="#ffffff" filter="url(#wave)"/>
+            <!-- Crescent and star -->
+            <g transform="translate(540,300)" filter="url(#wave)">
+              <path fill="#ffffff" d="M0-150a150 150 0 1 0 0 300 130 130 0 1 1 0-300z"/>
+              <g transform="translate(95,-18) rotate(-18)">
+                <polygon fill="#ffffff" points="0,-52 14,-14 52,0 14,14 0,52 -14,14 -52,0 -14,-14"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <span class="flag-caption">Waving Pakistan Flag (SVG)</span>
+        <!-- Floating icons -->
+        <div class="floaters" aria-hidden="true">
+          <svg class="floater" width="40" style="left:10%; top:12%; animation-delay:0s" viewBox="0 0 100 100"><path fill="var(--green-300)" d="M50 15a35 35 0 1 0 0 70 30 30 0 1 1 0-70z"/></svg>
+          <svg class="floater star" width="26" style="right:12%; top:24%; animation-delay:.6s" viewBox="0 0 100 100"><polygon fill="var(--green)" points="50,20 60,40 82,50 60,60 50,80 40,60 18,50 40,40"/></svg>
+          <svg class="floater star" width="22" style="right:20%; bottom:16%; animation-delay:1.2s" viewBox="0 0 100 100"><polygon fill="var(--green-600)" points="50,20 60,40 82,50 60,60 50,80 40,60 18,50 40,40"/></svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <div class="container">
+      <h2 class="section-title">Why 14 August matters</h2>
+      <p class="section-lead">On 14 August 1947, Pakistan emerged as a sovereign nation. Today, we honor the sacrifices that built our homeland and renew our commitment to unity, faith, and discipline.</p>
+      <div class="cards" style="margin-top:22px">
+        <div class="card">
+          <span class="badge">Unity</span>
+          <h3>Together, we thrive</h3>
+          <p>From Karachi to Khyber, our strength is in our diversity and shared purpose.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Faith</span>
+          <h3>Hope that guides us</h3>
+          <p>Belief in a better tomorrow powers our progress in education, tech, and industry.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Discipline</span>
+          <h3>Building with intent</h3>
+          <p>Through consistent effort and responsibility, we shape a brighter future.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILESTONES -->
+  <section id="milestones" class="reveal" aria-labelledby="milestonesTitle">
+    <div class="container">
+      <h2 id="milestonesTitle" class="section-title">Historic milestones</h2>
+      <p class="section-lead">Key moments that inspired the dream of Pakistan and shaped its journey.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="badge">1940</span>
+          <h3>Lahore Resolution</h3>
+          <p>A visionary call that laid the foundation for a separate homeland.</p>
+        </div>
+        <div class="card">
+          <span class="badge">1947</span>
+          <h3>Independence</h3>
+          <p>Pakistan becomes a sovereign nation on 14 August.</p>
+        </div>
+        <div class="card">
+          <span class="badge">1954</span>
+          <h3>National Anthem</h3>
+          <p>Qaumi Tarana is officially adopted, echoing pride and unity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="reveal">
+    <div class="container footer-inner">
+      <div>Made with Rimsha ♥ for Pakistan — <strong>14 August</strong></div>
+      <div style="display:flex; gap:12px; align-items:center">
+        <a class="btn" href="#top">Back to top</a>
+        <a class="btn" id="shareTwitter" target="_blank" rel="noopener">Share on X</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== LinkedIn & X share =====
+    const shareText = encodeURIComponent("Freedom is the foundation of progress. 🇵🇰 Happy Independence Day, Pakistan! #IndependenceDay #PakistanZindabad");
+    const pageUrl = encodeURIComponent(location.href);
+    document.getElementById('shareLinkedIn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
+    document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?text=${shareText}&url=${pageUrl}`;
+
+    // ===== Subtle confetti/particles (performance-friendly) =====
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [], running = true;
+
+    function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+    addEventListener('resize', resize); resize();
+
+    function makeParticle(){
+      return {
+        x: Math.random()*W,
+        y: H + Math.random()*80,
+        r: Math.random()*3 + 1,
+        v: Math.random()*0.6 + 0.2,
+        drift: (Math.random()-0.5) * 0.3,
+        alpha: Math.random()*0.7+0.2,
+        green: Math.random() < 0.55
+      };
+    }
+
+    function spawn(n=20){ for(let i=0;i<n;i++) particles.push(makeParticle()); }
+    spawn(80);
+
+    function tick(){
+      if(!running){ requestAnimationFrame(tick); return; }
+      ctx.clearRect(0,0,W,H);
+      for(let i=particles.length-1;i>=0;i--){
+        const p = particles[i];
+        p.y -= p.v; p.x += p.drift; p.alpha -= 0.0025;
+        if(p.alpha<=0 || p.y < -10){ particles.splice(i,1); continue; }
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = p.green ? '#0a5c35' : '#ffffff';
+        ctx.fill();
+      }
+      if(particles.length < 120) spawn(2);
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    // Toggle fireworks/confetti intensity
+    const toggleBtn = document.getElementById('toggleFireworks');
+    const switchDot = document.getElementById('switchDot');
+    let boosted = false, boostTimer;
+    toggleBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      boosted = !boosted;
+      toggleBtn.setAttribute('aria-checked', boosted);
+      switchDot.classList.toggle('active');
+      if(boosted){
+        // burst
+        for(let i=0;i<8;i++) setTimeout(()=>spawn(40), i*120);
+        // visual state
+        toggleBtn.querySelector('.switch').classList.add('active');
+        clearTimeout(boostTimer);
+        boostTimer = setTimeout(()=>{
+          boosted=false; toggleBtn.setAttribute('aria-checked','false');
+          toggleBtn.querySelector('.switch').classList.remove('active');
+        }, 5000);
+      } else {
+        toggleBtn.querySelector('.switch').classList.remove('active');
+      }
+    });
+
+    // ===== Reveal on scroll =====
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      })
+    }, { threshold: .16 });
+
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
